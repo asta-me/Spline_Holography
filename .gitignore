@@ -216,3 +216,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local TIFF outputs (including uppercase extensions)
+*.[tT][iI][fF]
+*.[tT][iI][fF][fF]
