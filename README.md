@@ -1,6 +1,6 @@
 # Spline Holography Experiments
 
-This repository contains experimental code for generating and testing holograms using splines instead of straight lines. The goal is to explore new methods for creating holographic patterns, with a focus on the use of spline curves to potentially improve the quality and flexibility of hologram generation.
+This repository contains experimental code for generating and testing holograms using spline curves and analytic line segments in the Fourier plane. The goal is to explore new methods for creating holographic patterns, comparing curve-based approaches with straight-line and wireframe methods.
 
 ## Project Status
 
@@ -11,10 +11,38 @@ This repository contains experimental code for generating and testing holograms 
 
 ## Repository Structure
 
-- `holosplines_marco.py`, `holosplines_v1.py`, `holosplines_v2.py`, `holosplines_v3.py`, `holosplines_v3_rework.py`: Different versions and approaches for spline-based hologram generation.
-- `non_paraxial_version.py`: Alternative implementation, possibly exploring non-paraxial methods.
-- `test_golub_curve.py`, `test_golub_straight.py`: Test scripts for evaluating the performance of spline and straight-line holograms.
-- `Test_illuminazioni.py`, `Test_phase_rotation.py`: Additional test scripts for specific aspects of the hologram generation process.
+### [Spline and curve experiments](spline_curve/)
+
+- `holosplines_*.py`: All versions of spline-based hologram generation.
+- `non_paraxial_version.py`: Non-paraxial spline implementation.
+- `test_golub_curve.py`, `test_golub_straight.py`: Curve and straight-line focusator experiments, kept together for comparison.
+- `Test_illuminazioni.py`, `Test_phase_rotation.py`: Illumination and phase-rotation experiments supporting the spline work.
+- `spline_3d.png`, `final_phase_veramente.bmp`: Related images.
+
+### [Fourier line and wireframe experiments](linee_fourier/)
+
+- `wireframe_fourier_v1.py` through `wireframe_fourier_v4.py`: Analytic Fourier line kernels and wireframe holograms.
+- `test_claude.py` and `test_claude_v2.py` through `test_claude_v8.py`: Fourier line experiments, including chirp spreading, axial tilt, and intensity uniformity.
+- [wireframe_fourier_theory.md](linee_fourier/wireframe_fourier_theory.md): Theory, implementation notes, and code map.
+- `preview.png`: Line reconstruction preview.
+
+The scripts are standalone experiments, not an automated test suite. Run each script
+from its own folder so relative output paths keep generated files with that experiment:
+
+```powershell
+cd spline_curve
+python holosplines_marco.py
+```
+
+For Fourier experiments, start from the repository root instead:
+
+```powershell
+cd linee_fourier
+python wireframe_fourier_v4.py
+```
+
+All `.tif` and `.tiff` files (including uppercase extensions) remain local and are
+ignored by Git in both folders. Existing local propagation TIFFs are in `linee_fourier/`.
 
 ## Goals
 
